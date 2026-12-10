@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Книги</title></head>
+<body>
+<p>Вы: <b sec:authentication="name"></b> | <a th:href="@{/}">Главная</a></p>
+<h2>Книги</h2>
+<ul>
+    <li th:each="b : ${books}">
+        <span th:text="${b.value}"></span>
+        <form th:action="@{/books/{id}/delete(id=${b.key})}" method="post"
+              sec:authorize="hasRole('ADMIN')" style="display:inline">
+            <button type="submit">Удалить</button>
+        </form>
+    </li>
+</ul>
+<form th:action="@{/books}" method="post">
+    <input name="title" placeholder="Название">
+    <button type="submit">Добавить</button>
+</form>
+</body>
+</html>

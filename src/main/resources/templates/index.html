@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Каталог</title></head>
+<body>
+<h1>Каталог книг</h1>
+<div sec:authorize="isAuthenticated()">
+    Вы вошли как <b sec:authentication="name"></b>,
+    права: <span sec:authentication="principal.authorities"></span>
+    <form th:action="@{/logout}" method="post"><button type="submit">Выйти</button></form>
+</div>
+<div sec:authorize="isAnonymous()"><a th:href="@{/login}">Войти</a></div>
+<p><a th:href="@{/books}">Книги</a></p>
+<p sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin}">Администрирование</a></p>
+</body>
+</html>
