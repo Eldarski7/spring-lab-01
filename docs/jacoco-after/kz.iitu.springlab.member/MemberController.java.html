@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemberController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">kz.iitu.springlab.member</a> &gt; <span class="el_source">MemberController.java</span></div><h1>MemberController.java</h1><pre class="source lang-java linenums">package kz.iitu.springlab.member;
+
+import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(&quot;/api/members&quot;)
+public class MemberController {
+
+    private final MemberService service;
+
+<span class="fc" id="L15">    public MemberController(MemberService service) {</span>
+<span class="fc" id="L16">        this.service = service;</span>
+<span class="fc" id="L17">    }</span>
+
+    @GetMapping
+    List&lt;MemberResponse&gt; all() {
+<span class="nc" id="L21">        return service.all().stream().map(MemberResponse::of).toList();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    MemberResponse byId(@PathVariable long id) {
+<span class="fc" id="L26">        return MemberResponse.of(service.byId(id));</span>
+    }
+
+    @PostMapping
+    ResponseEntity&lt;MemberResponse&gt; create(@Valid @RequestBody CreateMemberRequest request) {
+<span class="nc" id="L31">        Member saved = service.create(request.name(), request.membershipExpires());</span>
+<span class="nc" id="L32">        return ResponseEntity.created(URI.create(&quot;/api/members/&quot; + saved.getId()))</span>
+<span class="nc" id="L33">                .body(MemberResponse.of(saved));</span>
+    }
+
+    @PostMapping(&quot;/{id}/renew&quot;)
+    MemberResponse renew(@PathVariable long id, @RequestParam(defaultValue = &quot;12&quot;) int months) {
+<span class="nc" id="L38">        return MemberResponse.of(service.renew(id, months));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

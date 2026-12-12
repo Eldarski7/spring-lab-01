@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report"></a> &gt; <a href="index.source.html" class="el_package">kz.iitu.springlab</a> &gt; <span class="el_source">BookController.java</span></div><h1>BookController.java</h1><pre class="source lang-java linenums">package kz.iitu.springlab;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+public class BookController {
+    private final BookService service;
+
+<span class="fc" id="L11">    public BookController(BookService service) { this.service = service; }</span>
+
+    @GetMapping(&quot;/&quot;)
+<span class="nc" id="L14">    public String home() { return &quot;index&quot;; }</span>
+
+    @GetMapping(&quot;/books&quot;)
+    public String list(Model model) {
+<span class="nc" id="L18">        model.addAttribute(&quot;books&quot;, service.findAll());</span>
+<span class="nc" id="L19">        return &quot;books&quot;;</span>
+    }
+
+    @PostMapping(&quot;/books&quot;)
+    public String create(@RequestParam(&quot;title&quot;) String title) {
+<span class="nc" id="L24">        service.add(title);</span>
+<span class="nc" id="L25">        return &quot;redirect:/books&quot;;</span>
+    }
+
+    @PostMapping(&quot;/books/{id}/delete&quot;)
+    public String delete(@PathVariable(&quot;id&quot;) long id) {
+<span class="nc" id="L30">        service.delete(id);</span>
+<span class="nc" id="L31">        return &quot;redirect:/books&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

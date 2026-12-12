@@ -22,6 +22,8 @@ public class SecurityConfiguration {
                         .requestMatchers("/", "/login", "/css/**", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/books/**").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/books/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/members/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/members/**").hasRole("ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().denyAll())
                 .formLogin(form -> form.permitAll())

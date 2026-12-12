@@ -1,0 +1,3 @@
+MemberServiceCoverageTest.java - это "дополнительный тест" из задания 5.
+Сначала запустите ./mvnw clean verify БЕЗ него и снимите покрытие "до".
+Потом скопируйте его в src/test/java/kz/iitu/springlab/member/ , снова запустите verify и снимите "после".
